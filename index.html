@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DKWIN - MONIRUL SYSTEM</title>
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            background: #000;
+            overflow: hidden;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* Home Section (Game) */
+        #home-section {
+            width: 100%;
+            height: 100%;
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        /* Hack Section (UI) */
+        #hack-section {
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: none; /* Initially Hidden */
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        /* Navigation Bar */
+        .bottom-nav {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            height: 60px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 10px;
+            box-sizing: border-box;
+            border: 1px solid rgba(0, 255, 0, 0.3);
+            z-index: 9999;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+        }
+
+        .nav-btn {
+            width: 48%;
+            height: 45px;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .home-btn {
+            background: transparent;
+            color: #ccc;
+            border: 1px solid #444;
+        }
+
+        .hack-btn {
+            background: transparent;
+            color: #0f0;
+            border: 1px solid #0f0;
+            text-shadow: 0 0 5px #0f0;
+        }
+
+        .active-home {
+            background: #fff !important;
+            color: #000 !important;
+        }
+
+        .active-hack {
+            background: #0f0 !important;
+            color: #000 !important;
+            box-shadow: 0 0 15px #0f0;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ১. হোম সেকশন (গেম সাইট) -->
+    <div id="home-section">
+        <iframe src="https://dkwin9.com/#/register?invitationCode=54378817255" id="game-frame"></iframe>
+    </div>
+
+    <!-- ২. হ্যাক সেকশন (নতুন কোড এখানে লোড হবে) -->
+    <div id="hack-section">
+        <iframe id="hack-ui-frame"></iframe>
+    </div>
+
+    <!-- ৩. নেভিগেশন বার -->
+    <div class="bottom-nav">
+        <button class="nav-btn home-btn active-home" onclick="showHome()" id="homeTab">
+            <i class="fas fa-home"></i> &nbsp; HOME
+        </button>
+        <button class="nav-btn hack-btn" onclick="showHack()" id="hackTab">
+            <i class="fas fa-microchip"></i> &nbsp; HACK
+        </button>
+    </div>
+
+    <!-- জাভাস্ক্রিপ্ট লজিক -->
+    <script>
+        // Tab Switching Logic
+        function showHome() {
+            document.getElementById('home-section').style.display = 'block';
+            document.getElementById('hack-section').style.display = 'none';
+            
+            document.getElementById('homeTab').classList.add('active-home');
+            document.getElementById('hackTab').classList.remove('active-hack');
+        }
+
+        function showHack() {
+            document.getElementById('home-section').style.display = 'none';
+            document.getElementById('hack-section').style.display = 'block';
+            
+            document.getElementById('homeTab').classList.remove('active-home');
+            document.getElementById('hackTab').classList.add('active-hack');
+
+            // Load the new hack code if not already loaded
+            var frame = document.getElementById('hack-ui-frame');
+            if (!frame.srcdoc) {
+                var sourceCode = document.getElementById('hack-code-source').value;
+                frame.srcdoc = sourceCode;
+            }
+        }
+    </script>
+
+    <!-- ২য় ফাইলের সম্পূর্ণ কোড এখানে রাখা হয়েছে (HIDDEN) -->
+    <!-- হ্যাক বাটনে ক্লিক করলে এই কোডটি রান হবে -->
+    <textarea id="hack-code-source" style="display:none;">
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONIRUL AI ULTIMATE HACK</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@700&family=Black+Ops+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root { --neon-green: #0f0; --neon-cyan: #00f3ff; --neon-red: #ff003c; --bg-black: #050505; }
+        body { margin: 0; padding: 0; background-color: black; font-family: 'Share Tech Mono', monospace; overflow: hidden; color: #0f0; padding-bottom: 80px; }
+        
+        /* Scrollbar Hide */
+        ::-webkit-scrollbar { display: none; }
+        
+        .running-border { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 9999; pointer-events: none; border: 5px solid transparent; box-shadow: inset 0 0 20px rgba(0,0,0,0.5); animation: tenColorRun 3s infinite linear; }
+        @keyframes tenColorRun { 0% { border-color: #ff0000; } 10% { border-color: #ff8000; } 20% { border-color: #ffff00; } 30% { border-color: #80ff00; } 40% { border-color: #00ff00; } 50% { border-color: #00ff80; } 60% { border-color: #00ffff; } 70% { border-color: #0000ff; } 80% { border-color: #8000ff; } 90% { border-color: #ff00ff; } 100% { border-color: #ff0000; } }
+        
+        .scanline { width: 100%; height: 100px; z-index: 999; background: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(32, 255, 77, 0.1) 50%, rgba(0,0,0,0) 100%); opacity: 0.4; position: fixed; bottom: 100%; animation: scanline 5s linear infinite; pointer-events: none; }
+        @keyframes scanline { 0% { bottom: 100%; } 100% { bottom: -100px; } }
+        
+        canvas { display: block; position: fixed; top: 0; left: 0; z-index: -1; opacity: 0.4; }
+        
+        .top-notify { position: fixed; top: -100px; left: 0; width: 100%; background: rgba(0, 20, 0, 0.95); border-bottom: 2px solid #0f0; padding: 10px 0; display: flex; justify-content: space-around; align-items: center; z-index: 1000; box-shadow: 0 0 20px #0f0; animation: slideDown 0.8s forwards 1s; }
+        @keyframes slideDown { to { top: 0; } }
+        .notify-text { font-size: 14px; font-weight: bold; color: white; text-shadow: 0 0 5px red; animation: blink 1s infinite; }
+        .join-btn { background: red; color: white; padding: 5px 15px; text-decoration: none; font-weight: bold; border-radius: 3px; border: 1px solid white; box-shadow: 0 0 10px red; }
+        .close-btn { background: transparent; color: #0f0; border: 1px solid #0f0; padding: 2px 8px; cursor: pointer; font-weight: bold; }
+        
+        .container { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; position: relative; }
+        .terminal-box { width: 85%; background: rgba(0, 0, 0, 0.8); border: 2px solid #0f0; padding: 20px; margin-bottom: 30px; text-align: center; box-shadow: 0 0 15px #0f0, inset 0 0 10px #0f0; position: relative; }
+        .typewriter { font-size: 16px; color: #0ff; font-weight: bold; display: inline-block; overflow: hidden; border-right: .15em solid orange; white-space: nowrap; margin: 0 auto; letter-spacing: .15em; animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite; }
+        
+        .hack-btn-container { width: 90%; display: flex; flex-direction: column; gap: 25px; }
+        .hack-btn { display: block; padding: 15px; text-align: center; font-size: 20px; font-weight: bold; color: white; text-transform: uppercase; background: rgba(0, 0, 0, 0.7); border: 1px solid rgba(255,255,255,0.2); transition: 0.3s; cursor: pointer; }
+        .btn-1min { border: 2px solid red; box-shadow: 0 0 15px red; animation: pulseRed 1.5s infinite; }
+        .btn-1min:hover { background: red; color: black; }
+        .btn-30sec { border: 2px solid cyan; box-shadow: 0 0 15px cyan; animation: pulseCyan 1.5s infinite; }
+        .btn-30sec:hover { background: cyan; color: black; }
+        
+        .info-box { margin-top: 30px; width: 80%; border-top: 2px dashed #0f0; border-bottom: 2px dashed #0f0; padding: 10px; text-align: center; color: yellow; font-size: 14px; background: rgba(0,0,0,0.6); animation: glitch 2s infinite; }
+        .owner-section { margin-top: 40px; margin-bottom: 20px; text-align: center; }
+        .telegram-icon { font-size: 40px; color: #0088cc; text-shadow: 0 0 10px #0088cc; animation: bounce 2s infinite; display: inline-block; }
+        .owner-txt { display: block; margin-top: 5px; color: white; font-size: 12px; letter-spacing: 2px; }
+        
+        .custom-window { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: black; z-index: 10000; overflow-y: auto; overflow-x: hidden; padding-bottom: 50px; }
+        .window-header { position: absolute; top: 10px; left: 10px; z-index: 200; }
+        .back-btn { background: #ff0000; color: white; border: none; padding: 8px 20px; font-weight: bold; cursor: pointer; box-shadow: 0 0 10px red; font-family: 'Share Tech Mono', monospace; }
+        
+        .hacker-box { position: relative; width: 90%; max-width: 420px; background: rgba(0, 10, 0, 0.9); border-radius: 10px; z-index: 10; padding: 3px; overflow: hidden; box-shadow: 0 0 50px rgba(0, 255, 0, 0.2); margin: 60px auto 0 auto; }
+        .hacker-box::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: conic-gradient(#ff0000, #ff7f00, #ffff00, #80ff00, #00ff00, #00ff80, #00ffff, #0080ff, #0000ff, #8000ff, #ff0080, #ff0000); animation: rotate-border 4s linear infinite; z-index: -1; }
+        @keyframes rotate-border { 100% { transform: rotate(360deg); } }
+        
+        .inner-content { background: #000; border-radius: 8px; padding: 30px; text-align: center; position: relative; z-index: 2; }
+        .hacker-input { width: 100%; padding: 15px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--neon-green); color: var(--neon-green); font-size: 18px; text-align: center; margin-bottom: 20px; outline: none; transition: 0.3s; box-shadow: 0 0 10px rgba(0, 255, 0, 0.1); }
+        .btn-tool { width: 100%; padding: 15px; background: var(--neon-green); color: #000; font-weight: bold; font-size: 18px; border: none; cursor: pointer; text-transform: uppercase; letter-spacing: 2px; clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%); transition: all 0.3s; }
+        .btn-tool:hover { background: #fff; box-shadow: 0 0 20px #fff; }
+        
+        .data-row { margin: 15px 0; border-bottom: 1px dashed #333; padding-bottom: 10px; }
+        .label { font-size: 12px; color: #888; display: block; margin-bottom: 5px; }
+        .value-box { font-size: 22px; font-weight: bold; padding: 5px 10px; border: 1px solid var(--neon-cyan); background: rgba(0, 243, 255, 0.1); display: inline-block; min-width: 150px; color: var(--neon-cyan); box-shadow: 0 0 10px rgba(0, 243, 255, 0.2); }
+        .big { color: var(--neon-green); border-color: var(--neon-green); box-shadow: 0 0 15px var(--neon-green); text-shadow: 0 0 10px var(--neon-green); }
+        .small { color: var(--neon-cyan); border-color: var(--neon-cyan); box-shadow: 0 0 15px var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan); }
+        
+        .timer-panel { padding: 25px; text-align: center; margin-bottom: 25px; }
+        .countdown-display { font-size: 70px; font-weight: bold; color: white; text-shadow: 0 0 20px var(--neon-cyan); line-height: 1; font-family: 'Share Tech Mono', monospace; }
+        .progress-track { width: 100%; height: 4px; background: #222; margin-top: 15px; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #f00, #0f0, #00f); width: 100%; transition: width 1s linear; }
+        .vip { color: gold; text-shadow: 0 0 15px gold; font-size: 38px; }
+        #hacking-terminal { display: none; text-align: left; font-size: 14px; height: 200px; overflow: hidden; margin-top: 10px; }
+        .terminal-line { margin: 5px 0; }
+        .process { color: #fff; }
+
+        /* SESSION TIMER STYLE */
+        .session-timer {
+            font-size: 14px;
+            color: #ff003c;
+            border: 1px solid #ff003c;
+            padding: 5px;
+            margin-bottom: 15px;
+            background: rgba(255, 0, 60, 0.1);
+            display: inline-block;
+            box-shadow: 0 0 10px rgba(255, 0, 60, 0.2);
+            font-weight: bold;
+        }
+        
+        @keyframes pulseRed { 0% { box-shadow: 0 0 10px red; } 50% { box-shadow: 0 0 25px red; } 100% { box-shadow: 0 0 10px red; } }
+        @keyframes pulseCyan { 0% { box-shadow: 0 0 10px cyan; } 50% { box-shadow: 0 0 25px cyan; } 100% { box-shadow: 0 0 10px cyan; } }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-10px);} 60% {transform: translateY(-5px);} }
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: orange; } }
+        @keyframes glitch { 0% { transform: translate(0); } 20% { transform: translate(-2px, 2px); } 40% { transform: translate(2px, -2px); } 100% { transform: translate(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="running-border"></div>
+    <canvas id="main-canvas"></canvas>
+    <div class="scanline"></div>
+
+    <div class="top-notify" id="notifyBar">
+        <div class="notify-text">পাসওয়ার্ড পেতে হলে জয়েনে ক্লিক ;</div>
+        <a href="http://t.me/Mr_Monirul_Leader" target="_blank" class="join-btn">JOIN NOW</a>
+        <button class="close-btn" onclick="document.getElementById('notifyBar').style.display='none'">✖</button>
+    </div>
+
+    <!-- MAIN MENU -->
+    <div class="container" id="mainMenu">
+        <div class="terminal-box">
+            <div class="typewriter">💀MINIMUM 6 STEP FLOWING 💥</div>
+            <br><br>
+            <p style="color: #ccc; font-size: 12px;">💥পাসওয়ার্ড পেতে হলে উপরে থাকা জয়েন্ বাটনে ক্লিক করুন💥</p>
+        </div>
+        <div class="hack-btn-container">
+            <button onclick="openOneMin()" class="hack-btn btn-1min">🔥 1 Min Hack Wingo 🔥</button>
+            <button onclick="openThirtySec()" class="hack-btn btn-30sec">⚡ 30 Sec Hack Wingo ⚡</button>
+        </div>
+        <div class="info-box">🤖;পাসওয়ার্ড এর জন্য নিচের টেলিগ্ৰাম আইকন এ ক্লিক করুন |SERVER CONNECT....</div>
+        <div class="owner-section">
+            <a href="http://t.me/Mr_Monirul_Leader" target="_blank" style="text-decoration: none;">
+                <i class="fab fa-telegram telegram-icon"></i>
+            </a>
+            <span class="owner-txt">✅PASSWORD এর জন্য CLICK💻</span>
+        </div>
+    </div>
+
+    <!-- 1 MINUTE HACK WINDOW -->
+    <div id="window-1min" class="custom-window">
+        <div class="window-header"><button class="back-btn" onclick="closeAllWindows()">BACK MENU</button></div>
+        <canvas id="matrix-1min"></canvas>
+        
+        <div id="login-container-1min" class="hacker-box">
+            <div class="inner-content">
+                <h1><i class="fas fa-user-secret"></i> 1 MIN SECURITY</h1>
+                <p style="margin-bottom:20px; color:#aaa; font-size:12px;"> PRIMIUM HACK</p>
+                <input type="password" id="password-1min" class="hacker-input" placeholder="ENTER PSSS">
+                <button onclick="initiateHack1Min()" class="btn-tool">UNLOCK SYSTEM</button>
+                <p class="error" id="error-msg-1min" style="color:red; margin-top:10px; display:none;">TIME MISMATCH! TRY AGAIN</p>
+                <a href="http://t.me/Mr_Monirul_Leader" target="_blank" style="color:#0f0; margin-top:15px; display:block; font-size:12px;">💥 GET PASSWORD 💥</a>
+            </div>
+        </div>
+
+        <div id="loader-container-1min" class="hacker-box" style="display:none;">
+            <div class="inner-content">
+                <h1 style="font-size:20px; margin:0;">SYSTEM BREACHING...</h1>
+                <div id="hacking-terminal"></div>
+            </div>
+        </div>
+
+        <div id="dashboard-container-1min" class="hacker-box" style="display:none;">
+            <div class="inner-content">
+                <h1>MONIRUL AI HACK</h1>
+                <!-- SESSION TIMER DISPLAY FOR 1 MIN -->
+                <div id="session-timer-1min" class="session-timer">AUTO LOGOUT IN: --:--:--</div>
+                
+                <div class="data-row"><span class="label">CURRENT PERIOD</span><div id="period-display-1min" class="value-box period">CONNECTING...</div></div>
+                <div class="data-row"><span class="label">AI SIGNAL</span><div id="signal-display-1min" class="value-box">WAIT</div></div>
+                <div class="data-row"><span class="label">PREDICTED DIGITS</span><div id="number-display-1min" class="value-box" style="color:#ff003c; border-color:#ff003c;">--/--</div></div>
+                <div id="status-text-1min" style="font-size:12px; margin-top:15px; color:#aaa;"><i class="fas fa-sync fa-spin"></i> SYNCING WITH SERVER...</div>
+                <button onclick="fetchPrediction1Min()" class="btn-tool" style="margin-top:20px;">REFRESH DATA</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 30 SEC HACK WINDOW -->
+    <div id="window-30sec" class="custom-window">
+        <div class="window-header"><button class="back-btn" onclick="closeAllWindows()">BACK MENU</button></div>
+        <canvas id="matrix-30sec"></canvas>
+
+        <div id="login-container-30sec" class="hacker-box">
+            <div class="inner-content">
+                <h1><i class="fas fa-lock"></i> 30 SEC SECURITY</h1>
+                <p style="margin-bottom:20px; color:#aaa; font-size:12px;">PRIMIUM HACK</p>
+                <input type="password" id="password-30sec" class="hacker-input" placeholder="ENTER PASSWORD ">
+                <button class="btn-tool" onclick="attemptLogin30()">UNLOCK AI HACK</button>
+                <p id="error-msg-30sec" style="color:red; margin-top:10px; display:none;">TIME MISMATCH! TRY AGAIN</p>
+                <a href="http://t.me/Mr_Monirul_Leader" target="_blank" style="color:#0f0; margin-top:15px; display:block; font-size:12px;">💥 GET PASSWORD 💥</a>
+            </div>
+        </div>
+
+        <div id="dashboard-30sec" class="hacker-box" style="display:none;">
+            <div class="inner-content">
+                <h1 style="font-size: 24px;">MONIRUL LEADER AI</h1>
+                <!-- SESSION TIMER DISPLAY FOR 30 SEC -->
+                <div id="session-timer-30sec" class="session-timer">AUTO LOGOUT IN: --:--:--</div>
+                
+                <div class="timer-panel">
+                    <div class="label" id="period-id-30">PERIOD: CONNECTING...</div>
+                    <div class="countdown-display" id="timer-30">--</div>
+                    <div class="progress-track"><div class="progress-fill" id="progress-30"></div></div>
+                </div>
+                <div style="display:flex; justify-content:space-between; gap:10px;">
+                    <div style="flex:1;"><span class="label">PREDICTION</span><div class="value-box" id="result-30">WAIT</div></div>
+                    <div style="flex:1;"><span class="label">VIP</span><div class="vip" id="vip-num-30">-</div></div>
+                </div>
+                <div style="text-align: center; margin-top: 20px; font-size: 10px; opacity: 0.6; color: white;">SERVER STATUS: <span style="color:#0f0">ONLINE</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // 🔥 EXACT MINUTE PASSWORD LOGIC 🔥
+        // ============================================
+        
+        const SESSION_DURATION = 30 * 60 * 60 * 1000; // 30 HOURS in Milliseconds
+        let sessionInterval1Min = null;
+        let sessionInterval30Sec = null;
+
+        function getMinutePassword() {
+            const now = new Date();
+            // Get Bangladesh Time specifically
+            const bdTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Dhaka"}));
+
+            let hours = bdTime.getHours();
+            let minutes = bdTime.getMinutes();
+
+            // Convert to 12 Hour format
+            hours = hours % 12;
+            hours = hours ? hours : 12; 
+
+            // Pad minutes with 0 if needed
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+
+            return "monirul" + hours + minutes;
+        }
+
+        // ============================================
+        // 🔥 SESSION MANAGER (30 HOURS) 🔥
+        // ============================================
+        
+        // **UPDATED KEYS TO FORCE RESET 30 HOURS**
+        const KEY_1MIN = "monirul_1min_expire_v30h";
+        const KEY_30SEC = "monirul_30sec_expire_v30h";
+
+        function checkSession(type) {
+            const storageKey = type === '1min' ? KEY_1MIN : KEY_30SEC;
+            const expireTime = localStorage.getItem(storageKey);
+
+            if (!expireTime) return false;
+
+            const timeLeft = parseInt(expireTime) - Date.now();
+            if (timeLeft <= 0) {
+                // Expired
+                localStorage.removeItem(storageKey);
+                return false;
+            }
+            return true;
+        }
+
+        function startSessionCountdown(type) {
+            const storageKey = type === '1min' ? KEY_1MIN : KEY_30SEC;
+            const displayId = type === '1min' ? 'session-timer-1min' : 'session-timer-30sec';
+            
+            // Clear existing interval to avoid duplicates
+            if (type === '1min' && sessionInterval1Min) clearInterval(sessionInterval1Min);
+            if (type === '30sec' && sessionInterval30Sec) clearInterval(sessionInterval30Sec);
+
+            const intervalFunc = () => {
+                const expireTime = localStorage.getItem(storageKey);
+                if(!expireTime) return;
+
+                const timeLeft = parseInt(expireTime) - Date.now();
+
+                if (timeLeft <= 0) {
+                    // Time Up - Logout
+                    if (type === '1min') clearInterval(sessionInterval1Min);
+                    else clearInterval(sessionInterval30Sec);
+                    
+                    localStorage.removeItem(storageKey);
+                    alert("SESSION EXPIRED! PLEASE LOGIN AGAIN.");
+                    location.reload(); // Reload to force logout
+                } else {
+                    // Update Display
+                    // FIX: REMOVED % 24 to show full 30 hours
+                    const hours = Math.floor(timeLeft / (1000 * 60 * 60)); 
+                    const minutes = Math.floor((timeLeft / (1000 * 60)) % 60);
+                    const seconds = Math.floor((timeLeft / 1000) % 60);
+                    
+                    document.getElementById(displayId).innerText = 
+                        `AUTO LOGOUT IN: ${hours}h ${minutes}m ${seconds}s`;
+                }
+            };
+
+            // Start loop
+            intervalFunc(); // run once immediately
+            if (type === '1min') sessionInterval1Min = setInterval(intervalFunc, 1000);
+            else sessionInterval30Sec = setInterval(intervalFunc, 1000);
+        }
+
+        // --- WINDOW NAVIGATION & AUTO LOGIN CHECK ---
+        function openOneMin() {
+            document.getElementById('mainMenu').style.display = 'none';
+            document.getElementById('window-1min').style.display = 'block';
+            startMatrix('matrix-1min');
+
+            // CHECK SESSION 30 HOURS
+            if (checkSession('1min')) {
+                document.getElementById("login-container-1min").style.display = "none";
+                document.getElementById("dashboard-container-1min").style.display = "block";
+                startSessionCountdown('1min'); // Start timer UI
+                fetchPrediction1Min();
+            } else {
+                document.getElementById("login-container-1min").style.display = "block";
+                document.getElementById("dashboard-container-1min").style.display = "none";
+            }
+        }
+
+        function openThirtySec() {
+            document.getElementById('mainMenu').style.display = 'none';
+            document.getElementById('window-30sec').style.display = 'block';
+            startMatrix('matrix-30sec');
+
+            // CHECK SESSION 30 HOURS
+            if (checkSession('30sec')) {
+                document.getElementById('login-container-30sec').style.display = 'none';
+                document.getElementById('dashboard-30sec').style.display = 'block';
+                startSessionCountdown('30sec'); // Start timer UI
+                startServer30();
+            } else {
+                document.getElementById('login-container-30sec').style.display = 'block';
+                document.getElementById('dashboard-30sec').style.display = 'none';
+            }
+        }
+
+        function closeAllWindows() {
+            document.getElementById('window-1min').style.display = 'none';
+            document.getElementById('window-30sec').style.display = 'none';
+            document.getElementById('mainMenu').style.display = 'flex';
+            
+            // Clear intervals when closing window to save performance
+            if(sessionInterval1Min) clearInterval(sessionInterval1Min);
+            if(sessionInterval30Sec) clearInterval(sessionInterval30Sec);
+        }
+
+        function startMatrix(canvasId) {
+            const canvas = document.getElementById(canvasId);
+            if(!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const chars = '01ABCDEF';
+            const fontSize = 16;
+            const columns = canvas.width / fontSize;
+            const drops = Array(Math.floor(columns)).fill(1);
+            function draw() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#0f0';
+                ctx.font = fontSize + 'px monospace';
+                for (let i = 0; i < drops.length; i++) {
+                    const text = chars.charAt(Math.floor(Math.random() * chars.length));
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                    drops[i]++;
+                }
+            }
+            if(window[canvasId + 'Interval']) clearInterval(window[canvasId + 'Interval']);
+            window[canvasId + 'Interval'] = setInterval(draw, 33);
+        }
+        startMatrix('main-canvas');
+
+
+        // ============================================
+        // 🔥 1 MINUTE HACK FUNCTIONS 🔥
+        // ============================================
+        function initiateHack1Min() {
+            const inputPass = document.getElementById("password-1min").value.trim().toLowerCase();
+            const correctPass = getMinutePassword();
+
+            if (inputPass === correctPass) {
+                // SET EXPIRY TIME (NOW + 30 HOURS)
+                const expiryTime = Date.now() + SESSION_DURATION;
+                localStorage.setItem(KEY_1MIN, expiryTime);
+
+                document.getElementById("login-container-1min").style.display = "none";
+                document.getElementById("loader-container-1min").style.display = "block";
+                runTerminal1Min();
+            } else {
+                const err = document.getElementById("error-msg-1min");
+                err.innerText = "WRONG TIME PASSWORD!";
+                err.style.display = "block";
+                setTimeout(() => err.style.display = "none", 2000);
+            }
+        }
+
+        function runTerminal1Min() {
+            const terminal = document.getElementById("hacking-terminal");
+            terminal.style.display = "block";
+            const logs = ["Connecting to server...", "Bypassing firewall...", "Decryption successful.", "ACCESS GRANTED."];
+            let delay = 0;
+            logs.forEach((log, index) => {
+                setTimeout(() => {
+                    terminal.innerHTML += `<div class="terminal-line"><span class="process">></span> ${log}</div>`;
+                    terminal.scrollTop = terminal.scrollHeight;
+                    if(index === logs.length - 1) {
+                        setTimeout(() => {
+                            document.getElementById("loader-container-1min").style.display = "none";
+                            document.getElementById("dashboard-container-1min").style.display = "block";
+                            startSessionCountdown('1min'); // START TIMER
+                            fetchPrediction1Min(); 
+                        }, 1000);
+                    }
+                }, delay);
+                delay += 600;
+            });
+        }
+
+        const API_URL = 'https://api.bdg88zf.com/api/webapi/GetGameIssue';
+        const REQUEST_DATA = { typeId: 1, language: 0, random: "e7fe6c090da2495ab8290dac551ef1ed", signature: "1F390E2B2D8A55D693E57FD905AE73A7", timestamp: 1723726679 };
+        let periodResults1Min = {};
+
+        function fetchPrediction1Min() {
+            document.getElementById("status-text-1min").innerHTML = `<i class="fas fa-circle-notch fa-spin"></i> FETCHING DATA...`;
+            fetch(API_URL, {
+                method: "POST", headers: { "Content-Type": "application/json;charset=UTF-8" },
+                body: JSON.stringify(REQUEST_DATA)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data && data.data) {
+                    let issueNumber = data.data.issueNumber || "Unknown";
+                    if (!periodResults1Min[issueNumber]) {
+                        let num1 = Math.floor(Math.random() * 10);
+                        let num2 = (num1 + 3) % 10;
+                        let sumDigits = issueNumber.split('').reduce((acc, num) => acc + parseInt(num), 0);
+                        let bigSmallPrediction = sumDigits % 2 === 0 ? "BIG" : "SMALL";
+                        periodResults1Min[issueNumber] = { bigSmallPrediction, predictedNumbers: `${num1} / ${num2}` };
+                    }
+                    let { bigSmallPrediction, predictedNumbers } = periodResults1Min[issueNumber];
+                    document.getElementById("period-display-1min").innerText = issueNumber;
+                    document.getElementById("number-display-1min").innerText = predictedNumbers;
+                    const sDisplay = document.getElementById("signal-display-1min");
+                    sDisplay.innerText = bigSmallPrediction;
+                    sDisplay.className = `value-box ${bigSmallPrediction.toLowerCase()}`;
+                    document.getElementById("status-text-1min").innerHTML = `<i class="fas fa-check-circle"></i> UPDATED`;
+                } else { document.getElementById("status-text-1min").innerHTML = "⚠️ ERROR"; }
+            })
+            .catch(error => { document.getElementById("status-text-1min").innerHTML = "⚠️ NETWORK ERROR"; });
+        }
+
+        // ============================================
+        // 🔥 30 SEC HACK FUNCTIONS 🔥
+        // ============================================
+        function attemptLogin30() {
+            const inputPass = document.getElementById('password-30sec').value.trim().toLowerCase();
+            const correctPass = getMinutePassword();
+
+            if (inputPass === correctPass) {
+                // SET EXPIRY TIME (NOW + 30 HOURS)
+                const expiryTime = Date.now() + SESSION_DURATION;
+                localStorage.setItem(KEY_30SEC, expiryTime);
+
+                document.getElementById('login-container-30sec').style.display = 'none';
+                document.getElementById('dashboard-30sec').style.display = 'block';
+                startSessionCountdown('30sec'); // START TIMER
+                startServer30();
+            } else {
+                const err = document.getElementById('error-msg-30sec');
+                err.innerText = "WRONG TIME PASSWORD!";
+                err.style.display = 'block';
+                setTimeout(() => err.style.display = "none", 2000);
+            }
+        }
+
+        function startServer30() {
+            setInterval(updateTimer30, 1000);
+            updateTimer30();
+        }
+
+        function updateTimer30() {
+            const now = new Date();
+            const s = now.getSeconds();
+            const m = now.getMinutes();
+            const h = now.getHours();
+            const totalMin = h * 60 + m;
+            const periodNum = now.getFullYear().toString() + (now.getMonth() + 1).toString().padStart(2, '0') + now.getDate().toString().padStart(2, '0') + (10000 + (totalMin * 2) + (s >= 30 ? 2 : 1)).toString();
+
+            document.getElementById('period-id-30').innerText = `PERIOD ID: ${periodNum}`;
+            const remain = 30 - (s % 30);
+            document.getElementById('timer-30').innerText = remain < 10 ? `0${remain}` : remain;
+            const progressEl = document.getElementById('progress-30');
+            const percent = (remain / 30) * 100;
+            progressEl.style.width = `${percent}%`;
+            progressEl.style.filter = `hue-rotate(${percent * 3.6}deg)`;
+
+            if (remain === 30) {
+                const resEl = document.getElementById('result-30');
+                const vipEl = document.getElementById('vip-num-30');
+                resEl.innerText = "HACKING...";
+                resEl.style.color = "white";
+                setTimeout(() => {
+                    const isBig = Math.random() > 0.5;
+                    const vip = Math.floor(Math.random() * 9) + 1;
+                    if (isBig) { resEl.innerText = "BIG"; resEl.className = "value-box big"; } 
+                    else { resEl.innerText = "SMALL"; resEl.className = "value-box small"; }
+                    vipEl.innerText = vip;
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>
+    </textarea>
+</body>
+</html>
